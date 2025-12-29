@@ -1,0 +1,219 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* EPSILON EARLY WARNING ENGINE - Design System
+   Couleurs: Fond Blanc/Gris (#f8fafc), Primaire Bleu Nuit (#231e55), Accent Or/Doré (#aa8520)
+   All colors MUST be HSL.
+*/
+
+@layer base {
+  :root {
+    /* Fond Blanc/Gris clair */
+    --background: 210 40% 98%;
+    --foreground: 248 50% 23%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 248 50% 23%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 248 50% 23%;
+
+    /* Bleu Nuit - Primary */
+    --primary: 248 50% 23%;
+    --primary-foreground: 210 40% 98%;
+
+    /* Secondary - Gris léger */
+    --secondary: 210 40% 96%;
+    --secondary-foreground: 248 50% 23%;
+
+    --muted: 210 40% 96%;
+    --muted-foreground: 215 16% 47%;
+
+    /* Or/Doré - Accent */
+    --accent: 41 69% 40%;
+    --accent-foreground: 0 0% 100%;
+
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 210 40% 98%;
+
+    /* Success */
+    --success: 142 76% 36%;
+    --success-foreground: 0 0% 100%;
+
+    /* Warning */
+    --warning: 38 92% 50%;
+    --warning-foreground: 0 0% 0%;
+
+    --border: 214 32% 91%;
+    --input: 214 32% 91%;
+    --ring: 248 50% 23%;
+
+    --radius: 0.5rem;
+
+    /* Sidebar - Bleu Nuit */
+    --sidebar-background: 248 50% 23%;
+    --sidebar-foreground: 210 40% 98%;
+    --sidebar-primary: 41 69% 40%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 248 45% 30%;
+    --sidebar-accent-foreground: 210 40% 98%;
+    --sidebar-border: 248 45% 30%;
+    --sidebar-ring: 41 69% 40%;
+
+    /* Chart colors */
+    --chart-healthy: 142 76% 36%;
+    --chart-par30: 38 92% 50%;
+    --chart-par90: 0 84% 60%;
+  }
+
+  .dark {
+    --background: 248 50% 10%;
+    --foreground: 210 40% 98%;
+
+    --card: 248 50% 15%;
+    --card-foreground: 210 40% 98%;
+
+    --popover: 248 50% 15%;
+    --popover-foreground: 210 40% 98%;
+
+    --primary: 41 69% 40%;
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 248 45% 20%;
+    --secondary-foreground: 210 40% 98%;
+
+    --muted: 248 45% 20%;
+    --muted-foreground: 215 20% 65%;
+
+    --accent: 41 69% 40%;
+    --accent-foreground: 0 0% 100%;
+
+    --destructive: 0 63% 31%;
+    --destructive-foreground: 210 40% 98%;
+
+    --success: 142 76% 36%;
+    --success-foreground: 0 0% 100%;
+
+    --warning: 38 92% 50%;
+    --warning-foreground: 0 0% 0%;
+
+    --border: 248 45% 25%;
+    --input: 248 45% 25%;
+    --ring: 41 69% 40%;
+
+    --sidebar-background: 248 50% 15%;
+    --sidebar-foreground: 210 40% 98%;
+    --sidebar-primary: 41 69% 40%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 248 45% 25%;
+    --sidebar-accent-foreground: 210 40% 98%;
+    --sidebar-border: 248 45% 25%;
+    --sidebar-ring: 41 69% 40%;
+
+    --chart-healthy: 142 76% 36%;
+    --chart-par30: 38 92% 50%;
+    --chart-par90: 0 84% 60%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+  }
+}
+
+/* Animations */
+@layer utilities {
+  .animate-fade-in {
+    animation: fadeIn 0.5s ease-out forwards;
+  }
+
+  .animate-scale-in {
+    animation: scaleIn 0.3s ease-out forwards;
+  }
+
+  .animate-slide-in-left {
+    animation: slideInLeft 0.3s ease-out forwards;
+  }
+
+  .animate-pulse-glow {
+    animation: pulseGlow 2s ease-in-out infinite;
+  }
+
+  @keyframes fadeIn {
+    from {
+      opacity: 0;
+      transform: translateY(10px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  @keyframes scaleIn {
+    from {
+      opacity: 0;
+      transform: scale(0.95);
+    }
+    to {
+      opacity: 1;
+      transform: scale(1);
+    }
+  }
+
+  @keyframes slideInLeft {
+    from {
+      opacity: 0;
+      transform: translateX(-20px);
+    }
+    to {
+      opacity: 1;
+      transform: translateX(0);
+    }
+  }
+
+  @keyframes pulseGlow {
+    0%, 100% {
+      box-shadow: 0 0 5px hsl(var(--accent) / 0.5);
+    }
+    50% {
+      box-shadow: 0 0 20px hsl(var(--accent) / 0.8);
+    }
+  }
+
+  .stagger-1 { animation-delay: 0.1s; }
+  .stagger-2 { animation-delay: 0.2s; }
+  .stagger-3 { animation-delay: 0.3s; }
+  .stagger-4 { animation-delay: 0.4s; }
+}
+
+/* Print Styles */
+@media print {
+  body {
+    background: white !important;
+    color: black !important;
+  }
+  
+  .print\\:hidden {
+    display: none !important;
+  }
+  
+  .print\\:overflow-visible {
+    overflow: visible !important;
+  }
+  
+  main {
+    padding: 0 !important;
+  }
+  
+  .card {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+}
